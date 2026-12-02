@@ -39,8 +39,10 @@
         <!--main sequence-->
         <div id="info-box" class="mx-auto">
             <!--image-->
-            <img class="img-fluid" id='info-img' src="images/stars/main_sequence.png">
-
+            <div id="image-box">
+                <img class="img-fluid" id='info-img' src="images/stars/m-star.png">
+            </div>
+            
             <!--caption-->
             <p>Main sequence stars use nuclear fusion to create pressure. Nuclear fusion is the exothermic process in which an atom's
                     nucleus collides with another with enough force that the nuclei merge. This means the number of protons, which define the atom's elemental
@@ -52,7 +54,8 @@
             <strong id="mass-display-box">
                 <p id="mass-display" style="font-family: fantasy; letter-spacing: 3px; font-size: 100%; justify-self: center;">Adjust mass</p>
             </strong>
-            <input type="range" id="action-slider" name="MASS" min="1" max="10" step="1" value="1">
+
+            <input type="range" id="action-slider" name="MASS" min="1" max="7" step="1" value="1">
             <!--random mass generator button-->
             <button type="button" id="action-button">EXPAND</button>
         </div>
@@ -81,7 +84,7 @@
         document.addEventListener('DOMContentLoaded', (e) => {
             setTimeout(()=>{
                     splash.classList.add('display-none')
-                }, 20000)
+                }, 1000) //20000
             })
 
         function randMass() {
@@ -103,7 +106,82 @@
         if (choiceValue == 'choice') {
            const slider = document.getElementById("action-slider")
             const mass_display = document.getElementById("mass-display")
+            const image_box = document.getElementById("image-box")
 
+
+            slider.addEventListener('input', function(event) {
+                var mass = event.target.value
+                mass_display.innerHTML = ``
+                
+
+                urlObj.searchParams.set('pathType', choiceValue)
+
+                if (mass >= 6) {
+                    urlObj = new URL('https://dianahong100.github.io/interactive_stellar_evolution_site/supergiant.html')
+                    urlObj.searchParams.set('pathType', choiceValue)
+
+                    if (mass == 6) {
+                        // B star
+                        mass_display.innerHTML = `2.1 to 18 M☉`
+                        // change picture
+                        image_box.innerHTML = `<img class="img-fluid" id='info-img' src="images/stars/b-star.png">`
+                    }
+                    else {
+                        // O star
+                        mass_display.innerHTML = `> 16 M☉`
+                        // chnage picture
+                        image_box.innerHTML = `<img class="img-fluid" id='info-img' src="images/stars/o-star.png">`
+                    }
+                }
+
+                else {
+                    urlObj = new URL('https://dianahong100.github.io/interactive_stellar_evolution_site/red_giant.html')
+                    urlObj.searchParams.set('pathType', choiceValue)
+
+                    if (mass == 1) {
+                        // M star
+                        mass_display.innerHTML = `0.08 to 0.45 M☉`
+                        // change picture
+                        image_box.innerHTML = `<img class="img-fluid" id='info-img' src="images/stars/m-star.png">`
+                    }
+
+                    else if (mass == 2) {
+                        // K star
+                        mass_display.innerHTML = `0.45 to 0.8 M☉`
+                        // change picture
+                        image_box.innerHTML = `<img class="img-fluid" id='info-img' src="images/stars/k-star.png">`
+                    }
+
+                    else if (mass == 3) {
+                        // G star
+                        mass_display.innerHTML = `0.8 to 1.1 M☉`
+                        // change picture
+                        image_box.innerHTML = `<img class="img-fluid" id='info-img' src="images/stars/g-star.png">`
+                    }
+
+                    else if (mass == 4) {
+                        // F star
+                        mass_display.innerHTML = `1.04 to 1.7 M☉`
+                        // change picture
+                        image_box.innerHTML = `<img class="img-fluid" id='info-img' src="images/stars/f-star.png">`
+                    }
+
+                    else if (mass == 5) {
+                        // A star
+                        mass_display.innerHTML = `1.4 to 3.1 M☉`
+                        // change picture
+                        image_box.innerHTML = `<img class="img-fluid" id='info-img' src="images/stars/a-star.png">`
+                    }
+            
+                document.getElementById("action-button").onclick = function () {
+                    window.location.href = urlObj
+                }
+            }})
+        }
+
+        else {
+            const slider = document.getElementById("action-slider")
+            const mass_display = document.getElementById("mass-display")
 
             slider.addEventListener('input', function(event) 
                 {
@@ -114,25 +192,15 @@
                     urlObj.searchParams.set('pathType', choiceValue)
 
                     if (mass >= 8) {
-                        urlObj = new URL('https://dianahong100.github.io/interactive_stellar_evolution_site/supergiant.html')
-                        urlObj.searchParams.set('pathType', choiceValue)
+                        
                     }
 
                     else {
-                        urlObj = new URL('https://dianahong100.github.io/interactive_stellar_evolution_site/red_giant.html')
-                        urlObj.searchParams.set('pathType', choiceValue)
+                        
                     }
                 })
-            
-                document.getElementById("action-button").onclick = function () {
-                    window.location.href = urlObj
                 }
 
-        }
-
-        else {
-            document.getElementById('action-slider').style.display = 'none'
-            document.getElementById('mass-display').style.display = 'none'
             document.getElementById("action-button").onclick = function () {
                 console.log("clidked")
                 let size = randMass()
@@ -150,7 +218,6 @@
                     window.location.href = urlObj
                 }
             }
-        }
 
     </script>
 
